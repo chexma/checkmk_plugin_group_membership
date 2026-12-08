@@ -222,6 +222,9 @@ def _parameter_form() -> Dictionary:
                 ),
             ),
         },
+        # Set by discovery, never by a rule. Without it the parameters of discovered services
+        # do not pass the ruleset's migration in cmk-update-config (KeyError).
+        ignored_elements=("discovered_members",),
     )
 
 

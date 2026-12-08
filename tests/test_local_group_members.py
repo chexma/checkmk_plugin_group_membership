@@ -557,6 +557,22 @@ def test_rule_forms_can_be_built():
     assert local_group_members.rule_spec_local_group_members.parameter_form().elements
 
 
+def test_update_config_keeps_discovered_members():
+    # cmk-update-config runs the discovered parameters of every service through the
+    # ruleset's valuespec; an unknown key raised KeyError and the services were dropped.
+    from cmk.gui.utils.rule_specs.legacy_converter import convert_to_legacy_valuespec
+    from cmk_addons.plugins.local_group_members.rulesets import local_group_members
+
+    valuespec = convert_to_legacy_valuespec(
+        local_group_members.rule_spec_local_group_members.parameter_form(), lambda text: text
+    )
+    params = {
+        "discovered_members": {"S-1-5-21-1000-2000-3000-512": "CONTOSO\\Domain Admins"},
+        "query_error_state": 3,
+    }
+    assert valuespec.transform_value(params) == params
+
+
 def test_inventory_ui_knows_all_inventory_columns(linux_section, section):
     from cmk_addons.plugins.local_group_members.inventory_ui.local_group_members import (
         node_software_os_local_group_members as node,

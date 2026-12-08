@@ -4,8 +4,13 @@ All notable changes to this plugin. Versions match `version` in `package`
 and the release tags `v<version>`. The first two numbers are the Checkmk
 version the plugin is made for (2.5); only the third one counts up.
 
-## [Unreleased]
+## [2.5.5] - 2026-12-08
 
+- Fix: a Checkmk update (`cmk-update-config`) failed with
+  `Migration failed: ... 'discovered_members'` and offered to drop all
+  services of this plugin. The rule set now keeps the members stored at
+  discovery (`discovered_members`) when Checkmk checks the parameters of
+  discovered services. Install 2.5.5 before updating Checkmk.
 - `tools/New-GroupMemberAllowRule.ps1`: new rules go to the top of their folder
   (`-Position Bottom` for the end), and `-Enable` enables the disabled rules
   created by the script after the review.
